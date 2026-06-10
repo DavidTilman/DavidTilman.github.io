@@ -12,32 +12,32 @@
         />
         <style>
             :root {
-                /* Warm graphite surfaces */
-                --bg: #111110;
-                --bg2: #171715;
-                --bg3: #1e1d1a;
-                --bg4: #262420;
+                /* Deep violet surfaces */
+                --bg: #0e0c14;
+                --bg2: #13111e;
+                --bg3: #1a1727;
+                --bg4: #231f30;
                 /* Borders */
-                --border-subtle: #242220;
-                --border: #2e2c28;
-                --border-em: #423e36;
+                --border-subtle: #1c1826;
+                --border: #25203a;
+                --border-em: #3d3560;
                 /* Foreground */
-                --text: #ece9e2;
-                --body: #c4bfb4;
-                --muted: #8f8a80;
-                --dim: #5c574e;
+                --text: #edeaf5;
+                --body: #c4b8e0;
+                --muted: #9585c0;
+                --dim: #5e5280;
                 /* Accents */
-                --accent: #ffb454;
-                --accent-dim: #b07c33;
-                --green: #a9b665;
-                --red: #ea6962;
-                /* Language colours (warm-tinted) */
-                --lang-cs: #a9b665;
-                --lang-cpp: #d3869b;
-                --lang-c: #928374;
-                --lang-java: #e78a4e;
-                --lang-py: #89b482;
-                --lang-sql: #d8a657;
+                --accent: #a78bfa;
+                --accent-dim: #7c3aed;
+                --green: #86efac;
+                --red: #f87171;
+                /* Language colours */
+                --lang-cs: #c084fc;
+                --lang-cpp: #f472b6;
+                --lang-c: #7dd3fc;
+                --lang-java: #fdba74;
+                --lang-py: #fde047;
+                --lang-sql: #67e8f9;
                 /* Fonts */
                 --font-mono:
                     "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas,
@@ -65,7 +65,7 @@
                 font-family: var(--font-mono);
                 background: var(--bg);
                 background-image: radial-gradient(
-                    rgba(255, 180, 84, 0.04) 1px,
+                    rgba(167, 139, 250, 0.03) 1px,
                     transparent 1px
                 );
                 background-size: 28px 28px;
@@ -108,7 +108,7 @@
                 justify-content: space-between;
                 padding: 0 2rem;
                 height: 52px;
-                background: rgba(17, 17, 16, 0.92);
+                background: rgba(14, 12, 20, 0.92);
                 backdrop-filter: blur(12px);
                 border-bottom: 1px solid var(--border-subtle);
             }
@@ -282,9 +282,9 @@
                 display: inline-flex;
                 align-items: center;
                 gap: 0.45rem;
-                background: rgba(169, 182, 101, 0.08);
+                background: rgba(134, 239, 172, 0.07);
                 color: var(--green);
-                border: 1px solid rgba(169, 182, 101, 0.3);
+                border: 1px solid rgba(134, 239, 172, 0.28);
                 border-radius: 3px;
                 padding: 0.25rem 0.7rem;
                 font-size: 10px;
@@ -379,8 +379,8 @@
             }
 
             .btn-primary:hover {
-                background: #ffc676;
-                box-shadow: 0 0 18px -4px rgba(255, 180, 84, 0.45);
+                background: #c4b5fd;
+                box-shadow: 0 0 18px -4px rgba(167, 139, 250, 0.45);
             }
 
             .btn-ghost {
@@ -523,7 +523,7 @@
                 background: var(--bg3);
                 transform: translateY(-2px);
                 box-shadow:
-                    0 0 24px -10px rgba(255, 180, 84, 0.18),
+                    0 0 24px -10px rgba(167, 139, 250, 0.18),
                     0 10px 28px rgba(0, 0, 0, 0.4);
             }
 
@@ -568,7 +568,7 @@
                 letter-spacing: 0.08em;
                 text-transform: uppercase;
                 color: var(--red);
-                border: 1px solid rgba(234, 105, 98, 0.35);
+                border: 1px solid rgba(248, 113, 113, 0.35);
                 border-radius: 2px;
                 padding: 0.1rem 0.4rem;
             }
@@ -580,7 +580,7 @@
                 letter-spacing: 0.08em;
                 text-transform: uppercase;
                 color: var(--accent);
-                border: 1px solid rgba(255, 180, 84, 0.35);
+                border: 1px solid rgba(167, 139, 250, 0.35);
                 border-radius: 2px;
                 padding: 0.1rem 0.4rem;
             }
@@ -805,7 +805,7 @@
                 padding: 2.5rem 3.5rem;
                 max-width: 600px;
                 width: 100%;
-                box-shadow: 0 0 48px -16px rgba(255, 180, 84, 0.08);
+                box-shadow: 0 0 48px -16px rgba(167, 139, 250, 0.1);
             }
 
             .contact-card p {
