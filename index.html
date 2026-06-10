@@ -640,6 +640,118 @@
                 flex-shrink: 0;
             }
 
+            /* ─── Lines of code ─── */
+            .loc-panel {
+                margin-top: 0.85rem;
+                background: var(--bg2);
+                border: 1px solid var(--border-subtle);
+                border-radius: var(--radius);
+                padding: 1.25rem 1.35rem;
+            }
+
+            .loc-header {
+                display: flex;
+                align-items: baseline;
+                justify-content: space-between;
+                gap: 1rem;
+                margin-bottom: 1.1rem;
+            }
+
+            .loc-cmd {
+                font-size: 12px;
+                color: var(--dim);
+            }
+
+            .loc-cmd .p-dollar {
+                color: var(--green);
+            }
+
+            .loc-cmd .p-cmd {
+                color: var(--muted);
+            }
+
+            .loc-total {
+                font-size: 11px;
+                color: var(--dim);
+                letter-spacing: 0.02em;
+                white-space: nowrap;
+            }
+
+            .loc-total strong {
+                color: var(--accent);
+                font-weight: 700;
+            }
+
+            .loc-status {
+                font-size: 12px;
+                color: var(--dim);
+            }
+
+            .loc-rows {
+                display: flex;
+                flex-direction: column;
+                gap: 0.55rem;
+            }
+
+            .loc-row {
+                display: grid;
+                grid-template-columns: 110px 1fr 110px;
+                align-items: center;
+                gap: 1rem;
+                font-size: 12px;
+            }
+
+            .loc-lang {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                color: var(--body);
+                font-weight: 600;
+                white-space: nowrap;
+            }
+
+            .loc-track {
+                display: block;
+                height: 8px;
+                background: var(--bg4);
+                border: 1px solid var(--border-subtle);
+                border-radius: 2px;
+                overflow: hidden;
+            }
+
+            .loc-fill {
+                display: block;
+                height: 100%;
+                width: 0;
+                border-radius: 1px;
+                transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .loc-count {
+                text-align: right;
+                color: var(--muted);
+                white-space: nowrap;
+            }
+
+            .loc-count .loc-pct {
+                color: var(--dim);
+                margin-left: 0.4rem;
+            }
+
+            .loc-note {
+                margin-top: 1rem;
+                font-size: 10px;
+                color: var(--dim);
+                letter-spacing: 0.02em;
+            }
+
+            @media (max-width: 720px) {
+                .loc-row {
+                    grid-template-columns: 80px 1fr 90px;
+                    gap: 0.6rem;
+                }
+            }
+
             /* ─── Education ─── */
             .timeline {
                 display: flex;
@@ -1536,6 +1648,28 @@
                             </div>
                         </a>
                     </div>
+
+                    <!-- Lines of code by language (live from GitHub) -->
+                    <div class="loc-panel" id="loc-panel">
+                        <div class="loc-header">
+                            <div class="loc-cmd">
+                                <span class="p-dollar">$</span>
+                                <span class="p-cmd"
+                                    >gh-stats --loc --by-language</span
+                                >
+                            </div>
+                            <div class="loc-total" id="loc-total"></div>
+                        </div>
+                        <div class="loc-status" id="loc-status">
+                            Fetching language stats from GitHub…
+                        </div>
+                        <div class="loc-rows" id="loc-rows"></div>
+                        <div class="loc-note">
+                            Live from the GitHub API · line counts estimated
+                            from bytes per language · forks &amp; this site
+                            excluded
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -1856,6 +1990,164 @@
             document
                 .querySelectorAll(".reveal")
                 .forEach((el) => observer.observe(el));
+
+            /* ─── Lines of code by language ─── */
+            (async () => {
+                const USER = "DavidTilman";
+                const CACHE_KEY = "gh-loc-stats-v2";
+                const EXCLUDED_REPOS = ["DavidTilman.github.io"];
+                const CACHE_TTL = 60 * 60 * 1000; // 1 hour
+
+                const LANG_COLORS = {
+                    "C#": "var(--lang-cs)",
+                    "C++": "var(--lang-cpp)",
+                    C: "var(--lang-c)",
+                    Java: "var(--lang-java)",
+                    Python: "var(--lang-py)",
+                    SQL: "var(--lang-sql)",
+                    HTML: "#fca5a5",
+                    CSS: "#93c5fd",
+                    JavaScript: "#fde047",
+                    Shell: "#86efac",
+                };
+                const FALLBACK_COLOR = "var(--muted)";
+
+                // Rough average bytes per line of source, per language
+                const BYTES_PER_LINE = {
+                    C: 30,
+                    "C++": 30,
+                    "C#": 35,
+                    Java: 35,
+                    Python: 30,
+                    HTML: 50,
+                    CSS: 25,
+                    JavaScript: 35,
+                    Shell: 25,
+                    Makefile: 25,
+                    CMake: 25,
+                };
+                const DEFAULT_BPL = 35;
+
+                const statusEl = document.getElementById("loc-status");
+                const rowsEl = document.getElementById("loc-rows");
+                const totalEl = document.getElementById("loc-total");
+
+                async function fetchStats() {
+                    const cached = localStorage.getItem(CACHE_KEY);
+                    if (cached) {
+                        const { time, data } = JSON.parse(cached);
+                        if (Date.now() - time < CACHE_TTL) return data;
+                    }
+
+                    const reposRes = await fetch(
+                        `https://api.github.com/users/${USER}/repos?per_page=100`,
+                    );
+                    if (!reposRes.ok) throw new Error(reposRes.status);
+                    const repos = await reposRes.json();
+
+                    const bytes = {};
+                    let failed = 0;
+                    await Promise.all(
+                        repos
+                            .filter(
+                                (r) =>
+                                    !r.fork &&
+                                    !EXCLUDED_REPOS.includes(r.name),
+                            )
+                            .map(async (r) => {
+                                const res = await fetch(r.languages_url);
+                                if (!res.ok) {
+                                    failed++;
+                                    return;
+                                }
+                                const langs = await res.json();
+                                for (const [lang, b] of Object.entries(langs))
+                                    bytes[lang] = (bytes[lang] || 0) + b;
+                            }),
+                    );
+                    if (Object.keys(bytes).length === 0)
+                        throw new Error("no data");
+
+                    // Don't cache partial results (e.g. rate-limited fetches)
+                    if (failed === 0) {
+                        localStorage.setItem(
+                            CACHE_KEY,
+                            JSON.stringify({ time: Date.now(), data: bytes }),
+                        );
+                    }
+                    return bytes;
+                }
+
+                function render(bytes) {
+                    const totalBytes = Object.values(bytes).reduce(
+                        (a, b) => a + b,
+                        0,
+                    );
+
+                    // Estimate lines and group languages under 1% into "Other"
+                    let entries = Object.entries(bytes).map(([lang, b]) => ({
+                        lang,
+                        bytes: b,
+                        lines: Math.round(
+                            b / (BYTES_PER_LINE[lang] || DEFAULT_BPL),
+                        ),
+                    }));
+                    entries.sort((a, b) => b.lines - a.lines);
+
+                    const major = entries.filter(
+                        (e) => e.bytes / totalBytes >= 0.01,
+                    );
+                    const minor = entries.filter(
+                        (e) => e.bytes / totalBytes < 0.01,
+                    );
+                    if (minor.length > 0) {
+                        major.push({
+                            lang: "Other",
+                            bytes: minor.reduce((a, e) => a + e.bytes, 0),
+                            lines: minor.reduce((a, e) => a + e.lines, 0),
+                        });
+                    }
+
+                    const totalLines = entries.reduce(
+                        (a, e) => a + e.lines,
+                        0,
+                    );
+                    const maxLines = major[0].lines;
+
+                    totalEl.innerHTML = `~<strong>${totalLines.toLocaleString()}</strong> lines total`;
+                    statusEl.remove();
+
+                    for (const e of major) {
+                        const pct = (e.lines / totalLines) * 100;
+                        const color = LANG_COLORS[e.lang] || FALLBACK_COLOR;
+                        const row = document.createElement("div");
+                        row.className = "loc-row";
+                        row.innerHTML = `
+                            <span class="loc-lang">
+                                <span class="lang-dot" style="background:${color}"></span>${e.lang}
+                            </span>
+                            <span class="loc-track">
+                                <span class="loc-fill" style="background:${color}"></span>
+                            </span>
+                            <span class="loc-count">~${e.lines.toLocaleString()}<span class="loc-pct">${pct.toFixed(1)}%</span></span>
+                        `;
+                        rowsEl.appendChild(row);
+                        const fill = row.querySelector(".loc-fill");
+                        requestAnimationFrame(() =>
+                            requestAnimationFrame(() => {
+                                fill.style.width = `${(e.lines / maxLines) * 100}%`;
+                            }),
+                        );
+                    }
+                }
+
+                try {
+                    render(await fetchStats());
+                } catch (err) {
+                    statusEl.textContent =
+                        "Couldn't load GitHub stats right now — try again later.";
+                }
+            })();
         </script>
     </body>
 </html>
