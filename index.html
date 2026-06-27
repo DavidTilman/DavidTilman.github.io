@@ -1721,26 +1721,31 @@
                                     </div>
                                 </div>
                                 <div class="timeline-detail">
-                                    <strong>2nd Year — Results Pending</strong>
+                                    <strong>2nd Year — 70% average</strong>
                                     <div class="grade-pills">
                                         <span class="grade-pill"
-                                            >Security &amp; Networks</span
+                                            >Security &amp; Networks
+                                            <strong>77%</strong></span
                                         >
                                         <span class="grade-pill"
-                                            >Functional Programming</span
+                                            >Functional Programming
+                                            <strong>98%</strong></span
                                         >
-                                        <span class="grade-pill">AI 2</span>
                                         <span class="grade-pill"
-                                            >Software Engineering</span
+                                            >AI 2 <strong>59%</strong></span
                                         >
                                         <span class="grade-pill"
                                             >Operating Systems &amp; Systems
-                                            Programming</span
+                                            Programming
+                                            <strong>46%</strong></span>
                                         >
                                         <span class="grade-pill"
-                                            >Databases &amp; Web
-                                            Programming</span
+                                            >Databases &amp; Web Programming
+                                            <strong>71%</strong></span
                                         >
+                                        <span class="grade-pill"
+                                            >Software Engineering
+                                            <strong>68%</strong></span
                                     </div>
                                 </div>
                                 <div class="timeline-detail">
@@ -2051,8 +2056,7 @@
                         repos
                             .filter(
                                 (r) =>
-                                    !r.fork &&
-                                    !EXCLUDED_REPOS.includes(r.name),
+                                    !r.fork && !EXCLUDED_REPOS.includes(r.name),
                             )
                             .map(async (r) => {
                                 const res = await fetch(r.languages_url);
@@ -2108,10 +2112,7 @@
                         });
                     }
 
-                    const totalLines = entries.reduce(
-                        (a, e) => a + e.lines,
-                        0,
-                    );
+                    const totalLines = entries.reduce((a, e) => a + e.lines, 0);
                     const maxLines = major[0].lines;
 
                     totalEl.innerHTML = `~<strong>${totalLines.toLocaleString()}</strong> lines total`;
