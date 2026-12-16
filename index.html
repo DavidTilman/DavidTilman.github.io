@@ -1236,20 +1236,22 @@
                                 <span class="badge-featured">Featured</span>
                             </div>
                             <div class="project-title">
-                                ADSBDecoder — From-Scratch ADS-B Receiver
+                                ADSBDecoder — Live Aircraft Tracker
                             </div>
                             <p class="project-desc">
-                                Tracks live aircraft from an RTL-SDR dongle with
-                                no dump1090 and no decoding libraries. Drives
-                                librtlsdr directly, detects Mode S preambles,
-                                demodulates and CRC-24 checks DF17 frames, and
-                                resolves CPR positions, shown in a terminal table
-                                or a WinUI 3 radar scope with position trails.
+                                Picks up the radio signals that planes broadcast
+                                and turns them into a live map of the sky, using a
+                                cheap USB radio receiver. Every step, from reading
+                                the raw signal to working out each plane's
+                                callsign, altitude, speed and position, is written
+                                from scratch with no existing decoding tools.
+                                Aircraft appear in a terminal table or on a radar
+                                screen with flight trails.
                             </p>
                             <div class="project-footer">
                                 <div class="project-tags">
-                                    <span class="tag">SDR</span>
-                                    <span class="tag">DSP</span>
+                                    <span class="tag">Radio</span>
+                                    <span class="tag">Signal Processing</span>
                                     <span class="tag">WinUI 3</span>
                                 </div>
                                 <div class="lang-label">
