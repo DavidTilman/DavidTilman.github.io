@@ -1015,13 +1015,14 @@
                             Available for Internships &amp; Placements
                         </div>
                         <p class="hero-sub">
-                            I've built <strong>finance dashboards</strong>,
-                            <strong>UI frameworks</strong>,
-                            <strong>ML libraries</strong>, and
-                            <strong>procedural world generators</strong> —
-                            mostly in C, C++, C#, and Java. Interested in
-                            systems programming, quantitative finance, and
-                            machine learning.
+                            I like building things from first principles:
+                            <strong>programming languages</strong> and
+                            <strong>interpreters</strong>, an
+                            <strong>aircraft radar</strong> that decodes raw
+                            radio from an SDR, and a
+                            <strong>neural-network library in plain C</strong>.
+                            Mostly C, C# and C++. Interested in compilers,
+                            systems programming and software-defined radio.
                         </p>
                         <div class="hero-actions">
                             <a href="#projects" class="btn btn-primary">
@@ -1072,28 +1073,32 @@
                     <div class="about-grid">
                         <div class="about-text">
                             <p>
-                                I'm a <strong>Computer Science student</strong>
-                                at the University of Birmingham (2024–2028),
-                                passionate about building
-                                <strong>data-driven applications</strong> that
-                                solve real problems. My work ranges from desktop
-                                finance platforms with live brokerage
-                                integration to UI frameworks and machine
-                                learning libraries written from scratch.
+                                I'm a <strong>third-year MSci Computer Science
+                                student</strong> at the University of Birmingham
+                                (2024–2028). I like understanding how things
+                                work all the way down, so I usually end up
+                                building them myself: an ADS-B receiver that
+                                turns raw radio samples into aircraft positions,
+                                a tensor library in C, a UI framework on SDL.
                             </p>
                             <p>
-                                I bring a
-                                <strong>systems-first mindset</strong> —
-                                comfortable working close to the metal in C/C++
-                                or architecting multi-layered apps in C# with
-                                async patterns and database backends. I've just
-                                finished my 2nd year, where I studied Security,
-                                AI, Databases, and Software Engineering.
+                                My favourite projects sit where
+                                <strong>languages meet systems</strong>. I've
+                                written an <strong>interpreter</strong> with a
+                                hand-written recursive-descent parser, I'm
+                                designing a statically typed language with
+                                closures this year, and I once wondered whether
+                                you could write structured programs that still
+                                run as a genuine Turing machine, so I built
+                                <strong>TML</strong> to find out.
                             </p>
                             <p>
-                                I code regularly outside of study, enjoy
-                                exploring ML algorithms, and am always looking
-                                to take on challenging personal projects.
+                                This year I'm studying programming language
+                                design, advanced functional programming,
+                                security and distributed systems. Along the
+                                way I've also built finance tools, like Nova, a
+                                self-hosted wealth dashboard with live brokerage
+                                data.
                             </p>
                         </div>
                         <div class="interests">
@@ -1216,6 +1221,85 @@
                                     <span class="tag">SDR</span>
                                     <span class="tag">DSP</span>
                                     <span class="tag">WinUI 3</span>
+                                </div>
+                                <div class="lang-label">
+                                    <span
+                                        class="lang-dot"
+                                        style="background: var(--lang-cs)"
+                                    ></span
+                                    >C#
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- TML -->
+                        <a
+                            class="project-card"
+                            href="https://github.com/DavidTilman/TML"
+                            target="_blank"
+                        >
+                            <div class="project-repo">
+                                <svg width="13" height="13" fill="currentColor">
+                                    <use href="#icon-github" />
+                                </svg>
+                                DavidTilman/<span class="repo-name">TML</span>
+                            </div>
+                            <div class="project-title">
+                                TML — An Experiment in Turing Machine Programming
+                            </div>
+                            <p class="project-desc">
+                                A small experiment: can you write readable
+                                programs for a real Turing machine? Programs use <code>while</code>, <code>if</code>,
+                                <code>call</code> and <code>goto</code> instead of
+                                raw transition tables, but there are no variables
+                                and no arithmetic: everything happens on the tape,
+                                so every program is still honestly a Turing
+                                machine.
+                            </p>
+                            <div class="project-footer">
+                                <div class="project-tags">
+                                    <span class="tag">Language design</span>
+                                    <span class="tag">Compilers</span>
+                                    <span class="tag">Theory of computation</span>
+                                </div>
+                                <div class="lang-label">
+                                    <span
+                                        class="lang-dot"
+                                        style="background: var(--lang-cs)"
+                                    ></span
+                                    >C#
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- IMP_Interpreter -->
+                        <a
+                            class="project-card"
+                            href="https://github.com/DavidTilman/IMP_Interpreter"
+                            target="_blank"
+                        >
+                            <div class="project-repo">
+                                <svg width="13" height="13" fill="currentColor">
+                                    <use href="#icon-github" />
+                                </svg>
+                                DavidTilman/<span class="repo-name">IMP_Interpreter</span>
+                            </div>
+                            <div class="project-title">
+                                IMP Interpreter
+                            </div>
+                            <p class="project-desc">
+                                An interpreter for IMP, the small imperative
+                                language used to teach programming-language
+                                semantics. A hand-written lexer and
+                                recursive-descent parser build an AST of C#
+                                records, which is executed against a variable
+                                store.
+                            </p>
+                            <div class="project-footer">
+                                <div class="project-tags">
+                                    <span class="tag">Interpreters</span>
+                                    <span class="tag">Parsing</span>
+                                    <span class="tag">Semantics</span>
                                 </div>
                                 <div class="lang-label">
                                     <span
